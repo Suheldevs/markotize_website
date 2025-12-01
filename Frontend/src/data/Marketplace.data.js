@@ -1,24 +1,99 @@
-import { 
-  Store, Globe, Share2, Settings, TrendingUp, BarChart, 
-  Package, DollarSign, Users, UserCheck, Image, Megaphone, 
-  CreditCard, Layers, MessageSquare, Award, ShoppingBag, 
-  Target, Truck, Star, Briefcase, Building, FileText, 
-  Mail, Search, BarChart2, HeadphonesIcon, MapPin, Phone, 
-  Camera, Zap, PieChart 
+import {
+  Store, Globe, Share2, Settings, TrendingUp, BarChart,
+  Package, DollarSign, Users, UserCheck, Image, Megaphone,
+  CreditCard, Layers, MessageSquare, Award, ShoppingBag,
+  Target, Truck, Star, Briefcase, Building, FileText,
+  Mail, Search, BarChart2, HeadphonesIcon, MapPin, Phone,
+  Camera, Zap, PieChart
 } from 'lucide-react';
 
 
 export const marketplaceServices = {
+  "meesho-seller-management": {
+    slug: "meesho-seller-management",
+    title: "Meesho Seller Management",
+    shortDesc: "Grow your business on India's fastest growing marketplace",
+    description: "Scale your business with our expert Meesho seller management services. We help you register, list products, manage inventory, and boost sales on India's leading social commerce platform with zero commission selling benefits.",
+    icon: "Store",
+    image: "/images/marketplace/meesho-service.jpg",
+    bgImage: "/images/marketplace/meesho-bg.jpg",
+    path: "/marketplace/meesho-seller-management",
+
+    features: [
+      {
+        icon: "UserCheck",
+        title: "Account Setup",
+        desc: "Hassle-free seller registration, GST verification, bank account linking, and complete store setup to start selling on Meesho quickly."
+      },
+      {
+        icon: "Package",
+        title: "Catalog Management",
+        desc: "Bulk catalog upload, professional product imaging, pricing strategy for zero commission model, and inventory synchronization."
+      },
+      {
+        icon: "TrendingUp",
+        title: "Sales Growth",
+        desc: "Strategic price recommendation, participation in sale events, and visibility enhancement to reach millions of resellers and customers."
+      },
+      {
+        icon: "Truck",
+        title: "Order Processing",
+        desc: "Efficient order management, packaging guidelines compliance, shipping coordination, and tracking to ensure timely delivery."
+      },
+      {
+        icon: "DollarSign",
+        title: "Payment Reconciliation",
+        desc: "Weekly payment tracking, settlement verification, penalty dispute management, and transparent financial reporting."
+      },
+      {
+        icon: "Star",
+        title: "Supplier Rating",
+        desc: "Maintain high supplier rating through quality checks, low return rates, and excellent customer service metrics."
+      }
+    ],
+
+    processSteps: [
+      {
+        step: 1,
+        title: "Registration",
+        desc: "Complete seller registration with GST and bank details, and verify supplier account."
+      },
+      {
+        step: 2,
+        title: "Catalog Upload",
+        desc: "Upload product catalogs with high-quality images and competitive pricing."
+      },
+      {
+        step: 3,
+        title: "Go Live",
+        desc: "Activate listings, set inventory levels, and start receiving orders from customers."
+      },
+      {
+        step: 4,
+        title: "Scale Up",
+        desc: "Analyze performance, optimize catalogs, and participate in promotional events."
+      }
+    ],
+
+    benefits: [
+      "0% Commission on all categories",
+      "Access to crores of customers",
+      "Weekly payments directly to bank",
+      "Lowest shipping cost for sellers",
+      "No penalty on order cancellation",
+      "Easy catalog upload process"
+    ]
+  },
   "amazon-seller-management": {
     slug: "amazon-seller-management",
     title: "Amazon Seller Management",
     shortDesc: "Boost your Amazon store performance with data-driven optimization",
     description: "Maximize your Amazon potential with our comprehensive seller account management services. We provide end-to-end solutions including listing optimization, advertising campaigns, inventory management, and performance tracking to scale your business on the world's largest e-commerce platform.",
-    icon: "Store", 
+    icon: "Store",
     image: "/images/marketplace/amazon-service.jpg",
     bgImage: "/images/marketplace/amazon-bg.jpg",
     path: "/marketplace/amazon-seller-management",
-    
+
     features: [
       {
         icon: "Settings",
@@ -94,7 +169,7 @@ export const marketplaceServices = {
     image: "/images/marketplace/flipkart-service.jpg",
     bgImage: "/images/marketplace/flipkart-bg.jpg",
     path: "/marketplace/flipkart-seller-management",
-    
+
     features: [
       {
         icon: "UserCheck",
@@ -170,7 +245,7 @@ export const marketplaceServices = {
     image: "/images/marketplace/myntra-service.jpg",
     bgImage: "/images/marketplace/myntra-bg.jpg",
     path: "/marketplace/myntra-seller-management",
-    
+
     features: [
       {
         icon: "Award",
@@ -246,7 +321,7 @@ export const marketplaceServices = {
     image: "/images/marketplace/indiamart-service.jpg",
     bgImage: "/images/marketplace/indiamart-bg.jpg",
     path: "/marketplace/indiamart-seller-management",
-    
+
     features: [
       {
         icon: "Building",
@@ -322,7 +397,7 @@ export const marketplaceServices = {
     image: "/images/marketplace/justdial-service.jpg",
     bgImage: "/images/marketplace/justdial-bg.jpg",
     path: "/marketplace/justdial-seller-management",
-    
+
     features: [
       {
         icon: "MapPin",
@@ -402,7 +477,13 @@ export const getAllServices = () => {
 
 // Navigation menu data
 export const marketplaceNavItems = [
-  { 
+  {
+    icon: "Store",
+    title: "Meesho Seller Management",
+    desc: "Grow your business on India's fastest growing marketplace",
+    path: "/marketplace/meesho-seller-management",
+  },
+  {
     icon: "Store",
     title: "Myntra Seller Management",
     desc: "Optimize your sales on Myntra marketplace",

@@ -24,8 +24,8 @@ export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
 
-  const [openDropdown, setOpenDropdown] = useState(null); 
-  const [hoverDropdown, setHoverDropdown] = useState(null); 
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const [hoverDropdown, setHoverDropdown] = useState(null);
 
   const navigate = useNavigate();
 
@@ -39,112 +39,118 @@ export function Navbar() {
     setOpenDropdown(openDropdown === menu ? null : menu);
   };
 
-const menuItems = {
-  solutions: {
-    leftHeadline: "D2C Solutions",
-    left: [
-      {
-        icon: Rocket,
-        title: "Digital Marketing",
-        desc: "Expand your digital reach with effective campaigns",
-        path: "/solutions/digital-marketing",
-      },
-      {
-        icon: Share2,
-        title: "Brand Promotion",
-        desc: "Build a strong online brand identity",
-        path: "/solutions/brand-promotion",
-      },
-      {
-        icon: BarChart3,
-        title: "Lead Generation",
-        desc: "Drive targeted customer leads efficiently",
-        path: "/solutions/lead-generation",
-      },
-      {
-        icon: Globe,
-        title: "Social Media Marketing",
-        desc: "Engage audiences across all social channels",
-        path: "/solutions/social-media-marketing",
-      },
-      {
-        icon: Monitor,
-        title: "Web Development",
-        desc: "Build responsive and high-performing websites",
-        path: "/solutions/web-development",
-      },
-      {
-        icon: Layers,
-        title: "App Development",
-        desc: "Create scalable Android & iOS apps",
-        path: "/solutions/app-development",
-      },
-      {
-        icon: Store,
-        title: "E-commerce Development",
-        desc: "Launch your own online selling platform",
-        path: "/solutions/ecommerce-development",
-      },
-    ],
-    rightHeadline: "B2C Solutions",
-    right: [
-      {
-        icon: Rocket,
-        title: "LaunchPad (Basic Services)",
-        desc: "Ideal for startups to begin their digital journey",
-        path: "/solutions/b2c/launchpad",
-      },
-      {
-        icon: BarChart3,
-        title: "GrowthEdge (Advanced Services)",
-        desc: "Grow your online business strategically",
-        path: "/solutions/b2c/growthedge",
-      },
-      {
-        icon: Layers,
-        title: "ScaleX (Premium Services)",
-        desc: "Accelerate your brand with complete automation",
-        path: "/solutions/b2c/scalex",
-      },
-    ],
-  },
+  const menuItems = {
+    solutions: {
+      leftHeadline: "D2C Solutions",
+      left: [
+        {
+          icon: Rocket,
+          title: "Digital Marketing",
+          desc: "Expand your digital reach with effective campaigns",
+          path: "/solutions/digital-marketing",
+        },
+        {
+          icon: Share2,
+          title: "Brand Promotion",
+          desc: "Build a strong online brand identity",
+          path: "/solutions/brand-promotion",
+        },
+        {
+          icon: BarChart3,
+          title: "Lead Generation",
+          desc: "Drive targeted customer leads efficiently",
+          path: "/solutions/lead-generation",
+        },
+        {
+          icon: Globe,
+          title: "Social Media Marketing",
+          desc: "Engage audiences across all social channels",
+          path: "/solutions/social-media-marketing",
+        },
+        {
+          icon: Monitor,
+          title: "Web Development",
+          desc: "Build responsive and high-performing websites",
+          path: "/solutions/web-development",
+        },
+        {
+          icon: Layers,
+          title: "App Development",
+          desc: "Create scalable Android & iOS apps",
+          path: "/solutions/app-development",
+        },
+        {
+          icon: Store,
+          title: "E-commerce Development",
+          desc: "Launch your own online selling platform",
+          path: "/solutions/ecommerce-development",
+        },
+      ],
+      rightHeadline: "B2B Solutions",
+      right: [
+        {
+          icon: Rocket,
+          title: "LaunchPad (Basic Services)",
+          desc: "Ideal for startups to begin their digital journey",
+          path: "/solutions/b2b/launchpad",
+        },
+        {
+          icon: BarChart3,
+          title: "GrowthEdge (Advanced Services)",
+          desc: "Grow your online business strategically",
+          path: "/solutions/b2b/growthedge",
+        },
+        {
+          icon: Layers,
+          title: "ScaleX (Premium Services)",
+          desc: "Accelerate your brand with complete automation",
+          path: "/solutions/b2b/scalex",
+        },
+      ],
+    },
 
-  marketplace: {
-    leftHeadline: "Marketplace Solutions",
-    left: [
-      {
-        icon: Store,
-        title: "Myntra Seller Management",
-        desc: "Optimize your sales on Myntra marketplace",
-        path: "/marketplace/myntra-seller-management",
-      },
-      {
-        icon: Store,
-        title: "Flipkart Seller Management",
-        desc: "Enhance visibility and operations on Flipkart",
-        path: "/marketplace/flipkart-seller-management",
-      },
-      {
-        icon: Store,
-        title: "Amazon Seller Management",
-        desc: "Boost your Amazon store performance",
-        path: "/marketplace/amazon-seller-management",
-      },
-      {
-        icon: Globe,
-        title: "IndiaMart Seller Management",
-        desc: "Manage and grow your IndiaMart presence",
-        path: "/marketplace/indiamart-seller-management",
-      },
-      {
-        icon: Share2,
-        title: "Justdial Seller Management",
-        desc: "Handle and track your Justdial business listings",
-        path: "/marketplace/justdial-seller-management",
-      },
-    ],
-  },
-};
+    marketplace: {
+      leftHeadline: "Marketplace Solutions",
+      left: [
+        {
+          icon: Store,
+          title: "Meesho Seller Management",
+          desc: "Grow your business on India's fastest growing marketplace",
+          path: "/marketplace/meesho-seller-management",
+        },
+        {
+          icon: Store,
+          title: "Myntra Seller Management",
+          desc: "Optimize your sales on Myntra marketplace",
+          path: "/marketplace/myntra-seller-management",
+        },
+        {
+          icon: Store,
+          title: "Flipkart Seller Management",
+          desc: "Enhance visibility and operations on Flipkart",
+          path: "/marketplace/flipkart-seller-management",
+        },
+        {
+          icon: Store,
+          title: "Amazon Seller Management",
+          desc: "Boost your Amazon store performance",
+          path: "/marketplace/amazon-seller-management",
+        },
+        {
+          icon: Globe,
+          title: "IndiaMart Seller Management",
+          desc: "Manage and grow your IndiaMart presence",
+          path: "/marketplace/indiamart-seller-management",
+        },
+        {
+          icon: Share2,
+          title: "Justdial Seller Management",
+          desc: "Handle and track your Justdial business listings",
+          path: "/marketplace/justdial-seller-management",
+        },
+      ],
+    },
+  };
 
 
   const MegaMenu = ({ id, title, data }) => (
@@ -159,11 +165,11 @@ const menuItems = {
       </button>
 
       {hoverDropdown === id && (
-        <div className={`absolute top-full left-0 ${data?.right ? "w-[600px] grid grid-cols-2":"w-[300px]"} bg-background border border-border rounded-xl shadow-lg  p-4 animate-fade-in-up`}>
+        <div className={`absolute top-full left-0 ${data?.right ? "w-[600px] grid grid-cols-2" : "w-[300px]"} bg-background border border-border rounded-xl shadow-lg  p-4 animate-fade-in-up`}>
           {/* Left Column */}
           <div>
             <div className="text-xs font-semibold text-muted-foreground mb-2 px-2">
-             {data?.leftHeadline}
+              {data?.leftHeadline}
             </div>
             {data?.left.map(({ icon: Icon, title, desc, path }) => (
               <button
@@ -182,26 +188,26 @@ const menuItems = {
 
           {/* Right Column */}
           {data?.right && (
-            
-          
-          <div>
-            <div className="text-xs font-semibold text-muted-foreground mb-2 px-2">
-              {data?.rightHeadline}
+
+
+            <div>
+              <div className="text-xs font-semibold text-muted-foreground mb-2 px-2">
+                {data?.rightHeadline}
+              </div>
+              {data?.right.map(({ icon: Icon, title, desc, path }) => (
+                <button
+                  key={title}
+                  onClick={() => navigate(path)}
+                  className="flex items-start space-x-3 group rounded-md p-2 h w-full text-left transition"
+                >
+                  <Icon className="h-9 w-11 border dark:group-hover:bg-white group-hover:bg-black px-1 py-2 rounded dark:text-white text-primary group-hover:text-white dark:group-hover:text-black" />
+                  <div>
+                    <div className="text-sm font-medium">{title}</div>
+                    <div className="text-xs group-hover:text-white text-muted-foreground">{desc}</div>
+                  </div>
+                </button>
+              ))}
             </div>
-            {data?.right.map(({ icon: Icon, title, desc, path }) => (
-              <button
-                key={title}
-                onClick={() => navigate(path)}
-                className="flex items-start space-x-3 group rounded-md p-2 h w-full text-left transition"
-              >
-                <Icon className="h-9 w-11 border dark:group-hover:bg-white group-hover:bg-black px-1 py-2 rounded dark:text-white text-primary group-hover:text-white dark:group-hover:text-black" />
-                <div>
-                  <div className="text-sm font-medium">{title}</div>
-                  <div className="text-xs group-hover:text-white text-muted-foreground">{desc}</div>
-                </div>
-              </button>
-            ))}
-          </div>
           )}
         </div>
       )}
@@ -216,9 +222,8 @@ const menuItems = {
       >
         <span>{title}</span>
         <ChevronDown
-          className={`h-4 w-4 transition-transform ${
-            openDropdown === id ? "rotate-180" : ""
-          }`}
+          className={`h-4 w-4 transition-transform ${openDropdown === id ? "rotate-180" : ""
+            }`}
         />
       </button>
 
@@ -242,11 +247,10 @@ const menuItems = {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-background/90 backdrop-blur-lg border-b border-border"
-          : "md:bg-transparent bg-background/90"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
+        ? "bg-background/90 backdrop-blur-lg border-b border-border"
+        : "md:bg-transparent bg-background/90"
+        }`}
     >
       <div className="container mx-auto lg:px-8 px-4">
         <div className="flex items-center justify-between h-16">
@@ -256,7 +260,7 @@ const menuItems = {
               to="/"
               className="text-xl flex justify-center items-center font-bold text-foreground"
             >
-              <img src={logo} className="h-10 md:h-12 dark:bg-none rounded-lg bg-blue-800 mr-2" alt="Logo" /> Morkotize
+              <img src={logo} className="h-10 md:h-12 dark:bg-none rounded-lg bg-blue-800 mr-2" alt="Logo" /> markotize
             </Link>
 
             {/* Desktop Menus */}

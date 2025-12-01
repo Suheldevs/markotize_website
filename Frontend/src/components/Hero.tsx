@@ -24,7 +24,7 @@ export function Hero() {
               Start. Grow. Scale
             </span>
             <br />
-            <span className="text-foreground">— with Morkotize.</span>
+            <span className="text-foreground">— with markotize.</span>
           </h1>
 
           <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto">

@@ -1,6 +1,6 @@
-// data/B2CSolutions.data.js
+// data/B2BSolutions.data.js
 
-export const b2cServices = {
+export const b2bServices = {
   "launchpad": {
     slug: "launchpad",
     title: "LaunchPad",
@@ -8,10 +8,10 @@ export const b2cServices = {
     shortDesc: "Ideal for startups to begin their digital journey",
     description: "Perfect for startups and small businesses ready to establish their digital presence. LaunchPad provides essential tools and services to get your business online quickly with professional branding, basic marketing, and a functional website.",
     icon: "Rocket",
-    image: "/images/b2c/launchpad.jpg",
-    bgImage: "/images/b2c/launchpad-bg.jpg",
+    image: "/images/b2b/launchpad.jpg",
+    bgImage: "/images/b2b/launchpad-bg.jpg",
     path: "/solutions/launchpad",
-    
+
     features: [
       {
         icon: "Globe",
@@ -78,10 +78,10 @@ export const b2cServices = {
     shortDesc: "Grow your online business strategically",
     description: "Designed for growing businesses ready to scale. GrowthEdge combines advanced marketing automation, conversion optimization, and multi-channel campaigns to accelerate growth and maximize ROI across digital channels.",
     icon: "BarChart3",
-    image: "/images/b2c/growthedge.jpg",
-    bgImage: "/images/b2c/growthedge-bg.jpg",
+    image: "/images/b2b/growthedge.jpg",
+    bgImage: "/images/b2b/growthedge-bg.jpg",
     path: "/solutions/growthedge",
-    
+
     features: [
       {
         icon: "TrendingUp",
@@ -151,10 +151,10 @@ export const b2cServices = {
     shortDesc: "Accelerate your brand with complete automation",
     description: "The ultimate growth solution for established businesses. ScaleX delivers enterprise-grade marketing automation, omnichannel campaigns, advanced analytics, and dedicated team support to scale your business exponentially.",
     icon: "Layers",
-    image: "/images/b2c/scalex.jpg",
-    bgImage: "/images/b2c/scalex-bg.jpg",
+    image: "/images/b2b/scalex.jpg",
+    bgImage: "/images/b2b/scalex-bg.jpg",
     path: "/solutions/scalex",
-    
+
     features: [
       {
         icon: "Rocket",
@@ -222,16 +222,16 @@ export const b2cServices = {
 };
 
 // Helper functions
-export const getB2CServiceBySlug = (slug) => {
-  return b2cServices[slug] || null;
+export const getB2BServiceBySlug = (slug) => {
+  return b2bServices[slug] || null;
 };
 
-export const getAllB2CServices = () => {
-  return Object.values(b2cServices);
+export const getAllB2BServices = () => {
+  return Object.values(b2bServices);
 };
 
 // Navigation items
-export const b2cNavItems = [
+export const b2bNavItems = [
   {
     icon: "Rocket",
     title: "LaunchPad (Basic Services)",

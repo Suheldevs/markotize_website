@@ -6,37 +6,37 @@ const d2cSolutions = [
   {
     icon: Rocket,
     title: "Digital Marketing",
-    tagline: "Expand your digital reach with effective campaigns",
+    tagline: "Expand your online presence with high-impact digital campaigns that boost visibility, traffic, and growth.",
     link: "/solutions/digital-marketing",
   },
   {
     icon: Share2,
     title: "Brand Promotion",
-    tagline: "Build a strong online brand identity",
+    tagline: "Build a powerful digital brand identity that captures attention, builds trust, and elevates your market presence.",
     link: "/solutions/brand-promotion",
   },
   {
     icon: BarChart3,
     title: "Lead Generation",
-    tagline: "Drive targeted customer leads efficiently",
+    tagline: "Generate high-quality, targeted leads with data-driven strategies designed to convert prospects into customers.",
     link: "/solutions/lead-generation",
   },
   {
     icon: Globe,
     title: "Social Media Marketing",
-    tagline: "Engage audiences across all social channels",
+    tagline: "Engage and grow your audience with creative content and strategic campaigns across every social platform.",
     link: "/solutions/social-media-marketing",
   },
   {
     icon: Monitor,
     title: "Web Development",
-    tagline: "Build responsive and high-performing websites",
+    tagline: "Get a modern, responsive, high-performing website crafted to strengthen your brand and drive measurable results.",
     link: "/solutions/web-development",
   },
   {
     icon: Layers,
     title: "App Development",
-    tagline: "Create scalable Android & iOS apps",
+    tagline: "Develop scalable, user-friendly Android & iOS apps that enhance customer experience and accelerate business growth.",
     link: "/solutions/app-development",
   },
   // {
@@ -52,7 +52,7 @@ export function D2CServices() {
     <section className="py-24  bg-gradient-to-b from-background to-muted/30 relative overflow-hidden">
       <div className="container mx-auto px-4">
         {/* Header */}
-       <div className="text-center space-y-4 mb-16 animate-fade-in-up"> <h2 className="text-4xl md:text-5xl font-bold"> D2C Services — Powering Digital Transformation </h2> <p className="text-xl text-muted-foreground max-w-2xl mx-auto"> End-to-end digital solutions to transform your business </p> </div>
+        <div className="text-center space-y-4 mb-16 animate-fade-in-up"> <h2 className="text-4xl md:text-5xl font-bold"> D2C Services — Powering Digital Transformation </h2> <p className="text-xl text-muted-foreground max-w-2xl mx-auto"> End-to-end digital solutions to transform your business </p> </div>
         {/* Cards Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {d2cSolutions.map((service, index) => {

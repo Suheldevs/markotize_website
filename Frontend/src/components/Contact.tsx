@@ -17,7 +17,7 @@ export function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!formData.name || !formData.email || !formData.message) {
       toast({
         title: "Error",
@@ -63,10 +63,10 @@ export function Contact() {
                   <div>
                     <p className="font-medium">Email</p>
                     <a
-                      href="mailto:hello@morkotize.com"
+                      href="mailto:info@markotize.com"
                       className="text-muted-foreground hover:text-primary transition-colors"
                     >
-                      hello@morkotize.com
+                      info@markotize.com
                     </a>
                   </div>
                 </div>
@@ -89,7 +89,7 @@ export function Contact() {
 
             <div className="p-6 rounded-xl bg-muted/50 border border-border">
               <p className="text-sm text-muted-foreground italic">
-                "Morkotize transformed our digital presence. Their expertise helped us
+                "markotize transformed our digital presence. Their expertise helped us
                 scale from startup to industry leader."
               </p>
               <p className="mt-4 font-medium">— Sarah Johnson, CEO</p>

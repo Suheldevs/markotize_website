@@ -1,35 +1,85 @@
-import { useParams, Link } from "react-router-dom";
-import { getB2CServiceBySlug } from "@/data/B2CSolutions.data.js";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { useState } from "react";
 import { RequestDemoModal } from "@/components/RequestDemoModal";
-import { 
-  CheckCircle2, ArrowRight, Sparkles, TrendingUp, 
-  Shield, Clock, Star, ChevronRight, Play, Zap, Check
+import {
+  CheckCircle2, ArrowRight, Sparkles, TrendingUp,
+  Shield, Clock, Star, ChevronRight, Play, Zap, Check,
+  Users, Award, Target, Rocket, Package, BarChart2
 } from "lucide-react";
-import * as LucideIcons from "lucide-react";
 
-export default function B2CSolutionDetail() {
-  const { slug } = useParams();
-  const data = getB2CServiceBySlug(slug);
+export default function B2BLaunchPad() {
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
   const [billingCycle, setBillingCycle] = useState("monthly");
 
-  if (!data) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center space-y-3">
-          <Sparkles className="w-12 h-12 text-muted-foreground mx-auto" />
-          <h2 className="text-xl font-bold">Package Not Found</h2>
-          <Button onClick={() => window.history.back()}>Go Back</Button>
-        </div>
-      </div>
-    );
-  }
+  const data = {
+    title: "LaunchPad",
+    subtitle: "Basic Services",
+    description: "Perfect for startups and small businesses ready to establish their digital presence. LaunchPad provides essential tools and services to get your business online quickly with professional branding, basic marketing, and a functional website.",
+    icon: Rocket,
+    image: "/images/b2b/launchpad.jpg",
 
-  const IconComponent = LucideIcons[data.icon] || LucideIcons.Rocket;
+    features: [
+      {
+        icon: "Globe",
+        title: "Professional Website",
+        desc: "5-page responsive website with mobile optimization, contact forms, and basic SEO setup to establish your online presence professionally."
+      },
+      {
+        icon: "Palette",
+        title: "Brand Identity Kit",
+        desc: "Logo design, color palette, typography guidelines, and business card design to create a cohesive brand identity for your startup."
+      },
+      {
+        icon: "Search",
+        title: "Basic SEO Setup",
+        desc: "On-page SEO optimization, Google My Business setup, sitemap creation, and search engine submission to improve discoverability."
+      },
+      {
+        icon: "Mail",
+        title: "Email Marketing Setup",
+        desc: "Professional email templates, newsletter setup, and basic automation for customer communication and lead nurturing."
+      },
+      {
+        icon: "Share2",
+        title: "Social Media Starter",
+        desc: "Profile setup on 3 platforms, content calendar for first month, and 10 custom posts to kickstart your social presence."
+      },
+      {
+        icon: "BarChart2",
+        title: "Analytics Integration",
+        desc: "Google Analytics setup, conversion tracking, monthly performance reports to monitor your digital growth metrics."
+      }
+    ],
+
+    pricing: {
+      monthly: "₹15,000",
+      quarterly: "₹40,000",
+      halfYearly: "₹75,000",
+      annually: "₹1,35,000",
+      savings: {
+        quarterly: "11%",
+        halfYearly: "17%",
+        annually: "25%"
+      }
+    },
+
+    included: [
+      "5-page responsive website",
+      "Logo + brand identity kit",
+      "Google My Business setup",
+      "3 social media profiles setup",
+      "10 social posts/month",
+      "Basic email marketing (500 contacts)",
+      "Monthly analytics report",
+      "Email support (24-hour response)"
+    ],
+
+    idealFor: "Startups, Freelancers, Small Local Businesses"
+  };
 
   const getPricePerMonth = (cycle) => {
     const prices = {
@@ -43,68 +93,66 @@ export default function B2CSolutionDetail() {
 
   return (
     <div className="relative min-h-screen bg-background">
-      
-      {/* Minimal Background */}
+
+      {/* Animated Background */}
       <div className="fixed inset-0 pointer-events-none opacity-30">
         <div className="absolute inset-0 bg-grid-slate-900/[0.02] bg-[size:32px_32px]" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
       </div>
 
-      {/* Hero Section - Compact */}
-      <section className="relative pt-20 pb-10">
+      {/* Hero Section */}
+      <section className="relative pt-24 pb-16">
         <div className="container mx-auto px-4 sm:px-6 relative z-10">
-          
-          {/* Breadcrumb */}
-          {/* <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-6 max-w-7xl mx-auto">
-            <Link to="/" className="hover:text-primary">Home</Link>
-            <ChevronRight className="w-3 h-3" />
-            <Link to="/solutions" className="hover:text-primary">B2C</Link>
-            <ChevronRight className="w-3 h-3" />
-            <span className="text-foreground font-medium">{data.title}</span>
-          </div> */}
 
-          <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 items-center">
-            
+          <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+
             {/* Left: Content */}
-            <div className="space-y-5">
-              
-              {/* Badge */}
-              <Badge variant="secondary" className="px-3 py-1 text-xs font-semibold">
-                <Zap className="w-3 h-3 mr-1.5 inline" />
-                {data.subtitle}
-              </Badge>
+            <div className="space-y-6">
+
+              {/* Icon + Badge */}
+              <div className="flex items-center gap-4">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary via-primary to-primary/60 flex items-center justify-center shadow-xl">
+                  <Rocket className="w-8 h-8 text-primary-foreground" />
+                </div>
+                <Badge variant="secondary" className="px-4 py-2 text-sm font-bold">
+                  <Zap className="w-4 h-4 mr-2 inline" />
+                  {data.subtitle}
+                </Badge>
+              </div>
 
               {/* Title */}
-              <div className="space-y-3">
-                <h1 className="text-4xl sm:text-5xl font-black tracking-tight leading-tight">
+              <div className="space-y-4">
+                <h1 className="text-5xl sm:text-6xl font-black tracking-tight leading-tight">
                   {data.title}
                 </h1>
-                <p className="text-base text-muted-foreground leading-relaxed">
+                <p className="text-lg text-muted-foreground leading-relaxed">
                   {data.description}
                 </p>
               </div>
 
               {/* Ideal For */}
-              <div className="flex items-start gap-2 p-3 rounded-lg bg-primary/5 border border-primary/10">
-                <Shield className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2 p-4 rounded-xl bg-primary/5 border border-primary/10">
+                <Shield className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-xs font-semibold text-muted-foreground mb-0.5">PERFECT FOR</div>
+                  <div className="text-xs font-semibold text-muted-foreground mb-1">PERFECT FOR</div>
                   <div className="text-sm font-bold">{data.idealFor}</div>
                 </div>
               </div>
 
               {/* CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Button 
-                  size="default" 
+              <div className="flex flex-wrap items-center gap-4 pt-4">
+                <Button
+                  size="lg"
                   onClick={() => setIsDemoModalOpen(true)}
-                  className="gap-2 shadow-lg"
+                  className="gap-2 shadow-xl group"
                 >
-                  <Play className="w-4 h-4" />
+                  <Play className="w-5 h-5 group-hover:scale-110 transition-transform" />
                   Get Started
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
-                <Button 
-                  size="default" 
+                <Button
+                  size="lg"
                   variant="outline"
                   onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })}
                 >
@@ -112,8 +160,8 @@ export default function B2CSolutionDetail() {
                 </Button>
               </div>
 
-              {/* Trust Badges */}
-              <div className="flex flex-wrap items-center gap-4 text-xs">
+              {/* Trust Indicators */}
+              <div className="flex flex-wrap items-center gap-4 text-xs pt-2">
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-green-500" />
                   <span className="font-medium">No Setup Fee</span>
@@ -131,16 +179,16 @@ export default function B2CSolutionDetail() {
 
             {/* Right: Image */}
             <div className="relative hidden lg:block">
-              <div className="aspect-square rounded-2xl overflow-hidden border-2 border-primary/20 shadow-lg">
-                <img 
-                  src={data.image} 
+              <div className="aspect-square rounded-3xl overflow-hidden border-2 border-primary/20 shadow-2xl">
+                <img
+                  src={data.image}
                   alt={data.title}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
-                <div className="absolute top-4 left-4">
-                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center shadow-lg">
-                    <IconComponent className="w-7 h-7 text-primary-foreground" />
+                <div className="absolute top-6 left-6">
+                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center shadow-lg">
+                    <Rocket className="w-8 h-8 text-primary-foreground" />
                   </div>
                 </div>
               </div>
@@ -149,71 +197,67 @@ export default function B2CSolutionDetail() {
         </div>
       </section>
 
-      {/* Features Section - Compact */}
-      <section className="py-10 bg-muted/20">
+      {/* Features Section */}
+      <section className="py-16 bg-muted/30">
         <div className="container mx-auto px-4 sm:px-6">
-          <div className="max-w-7xl mx-auto space-y-8">
-            
+          <div className="max-w-7xl mx-auto space-y-12">
+
             {/* Header */}
-            <div className="text-center space-y-2">
-              <Badge variant="outline" className="px-3 py-1 text-xs">
-                <Sparkles className="w-3 h-3 mr-1.5 inline" />
+            <div className="text-center space-y-4">
+              <Badge variant="outline" className="px-4 py-2 text-sm">
+                <Sparkles className="w-4 h-4 mr-2 inline" />
                 What's Included
               </Badge>
-              <h2 className="text-2xl sm:text-3xl font-black">
+              <h2 className="text-4xl sm:text-5xl font-black">
                 Key <span className="text-primary">Features</span>
               </h2>
-              <p className="text-sm text-muted-foreground">
-                Everything you need to grow your business
+              <p className="text-lg text-muted-foreground">
+                Everything you need to launch your digital presence
               </p>
             </div>
 
             {/* Grid */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {data.features.map((feature, index) => {
-                const FeatureIcon = LucideIcons[feature.icon] || LucideIcons.Sparkles;
-                
-                return (
-                  <Card 
-                    key={index}
-                    className="group hover:shadow-lg hover:border-primary/30 transition-all"
-                  >
-                    <CardContent className="p-5 space-y-3">
-                      <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:scale-105 transition-transform">
-                        <FeatureIcon className="w-6 h-6 text-primary" />
-                      </div>
-                      <div className="space-y-1">
-                        <h3 className="text-base font-bold group-hover:text-primary transition-colors">
-                          {feature.title}
-                        </h3>
-                        <p className="text-xs text-muted-foreground leading-relaxed">
-                          {feature.desc}
-                        </p>
-                      </div>
-                    </CardContent>
-                  </Card>
-                );
-              })}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {data.features.map((feature, index) => (
+                <Card
+                  key={index}
+                  className="group hover:shadow-2xl hover:border-primary/50 transition-all duration-300 hover:-translate-y-2"
+                >
+                  <CardContent className="p-6 space-y-4">
+                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center group-hover:scale-110 transition-all">
+                      <Package className="w-7 h-7 text-primary" />
+                    </div>
+                    <div className="space-y-2">
+                      <h3 className="text-lg font-bold group-hover:text-primary transition-colors">
+                        {feature.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {feature.desc}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Pricing Section - Minimal */}
-      <section id="pricing" className="py-10">
+      {/* Pricing Section */}
+      <section id="pricing" className="py-16">
         <div className="container mx-auto px-4 sm:px-6">
-          <div className="max-w-4xl mx-auto space-y-8">
-            
+          <div className="max-w-4xl mx-auto space-y-12">
+
             {/* Header */}
-            <div className="text-center space-y-3">
-              <Badge variant="outline" className="px-3 py-1 text-xs">
-                <Star className="w-3 h-3 mr-1.5 inline" />
+            <div className="text-center space-y-4">
+              <Badge variant="outline" className="px-4 py-2 text-sm">
+                <Star className="w-4 h-4 mr-2 inline" />
                 Flexible Pricing
               </Badge>
-              <h2 className="text-3xl sm:text-4xl font-black">
+              <h2 className="text-4xl sm:text-5xl font-black">
                 Choose Your <span className="text-primary">Plan</span>
               </h2>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-lg text-muted-foreground">
                 Save more with longer commitments
               </p>
             </div>
@@ -230,11 +274,10 @@ export default function B2CSolutionDetail() {
                   <button
                     key={option.key}
                     onClick={() => setBillingCycle(option.key)}
-                    className={`relative px-4 py-2 rounded-lg text-xs font-bold transition-all ${
-                      billingCycle === option.key
-                        ? "bg-primary text-primary-foreground shadow"
-                        : "hover:bg-background"
-                    }`}
+                    className={`relative px-4 py-2 rounded-lg text-xs font-bold transition-all ${billingCycle === option.key
+                      ? "bg-primary text-primary-foreground shadow"
+                      : "hover:bg-background"
+                      }`}
                   >
                     {option.label}
                     {option.badge && billingCycle !== option.key && (
@@ -248,13 +291,13 @@ export default function B2CSolutionDetail() {
             </div>
 
             {/* Pricing Card */}
-            <Card className="border-2 border-primary/20 shadow-lg">
+            <Card className="border-2 border-primary/20 shadow-xl">
               <CardContent className="p-8">
                 <div className="grid lg:grid-cols-2 gap-8 items-center">
-                  
+
                   {/* Price */}
-                  <div className="space-y-5">
-                    <div className="space-y-2">
+                  <div className="space-y-6">
+                    <div className="space-y-3">
                       <div className="flex items-baseline gap-2">
                         <span className="text-5xl font-black">
                           ₹{getPricePerMonth(billingCycle).toLocaleString('en-IN')}
@@ -268,7 +311,7 @@ export default function B2CSolutionDetail() {
                           )}
                         </div>
                       </div>
-                      
+
                       {billingCycle !== "monthly" && (
                         <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 border border-green-500/20">
                           <Sparkles className="w-3 h-3 text-green-600" />
@@ -285,8 +328,8 @@ export default function B2CSolutionDetail() {
                       )}
                     </div>
 
-                    <Button 
-                      size="lg" 
+                    <Button
+                      size="lg"
                       onClick={() => setIsDemoModalOpen(true)}
                       className="w-full gap-2 shadow-lg"
                     >
@@ -305,7 +348,7 @@ export default function B2CSolutionDetail() {
                     <h3 className="text-base font-bold">What's Included:</h3>
                     <div className="space-y-2 max-h-[300px] overflow-y-auto pr-2">
                       {data.included.map((item, index) => (
-                        <div 
+                        <div
                           key={index}
                           className="flex items-start gap-2 text-sm"
                         >
@@ -333,31 +376,31 @@ export default function B2CSolutionDetail() {
         </div>
       </section>
 
-      {/* Final CTA - Minimal */}
-      <section className="py-12 bg-gradient-to-br from-primary/5 to-accent/5">
+      {/* Final CTA */}
+      <section className="py-20 bg-gradient-to-br from-primary/5 to-accent/5">
         <div className="container mx-auto px-4 sm:px-6">
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <div className="space-y-2">
-              <h2 className="text-3xl sm:text-4xl font-black">
-                Ready to <span className="text-primary">Grow</span>?
+          <div className="max-w-3xl mx-auto text-center space-y-8">
+            <div className="space-y-4">
+              <h2 className="text-4xl sm:text-5xl font-black">
+                Ready to <span className="text-primary">Launch</span>?
               </h2>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-lg text-muted-foreground">
                 Join 1000+ businesses growing with us
               </p>
             </div>
-            
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <Button 
-                size="lg" 
+
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Button
+                size="lg"
                 onClick={() => setIsDemoModalOpen(true)}
-                className="gap-2 shadow-lg"
+                className="gap-2 shadow-xl"
               >
-                <Sparkles className="w-4 h-4" />
+                <Sparkles className="w-5 h-5" />
                 Get Started
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-5 h-5" />
               </Button>
-              <Button 
-                size="lg" 
+              <Button
+                size="lg"
                 variant="outline"
               >
                 Talk to Sales

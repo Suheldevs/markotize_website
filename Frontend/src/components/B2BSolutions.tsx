@@ -6,33 +6,33 @@ const solutions = [
   {
     icon: Rocket,
     title: "LaunchPad 🚀",
-    description: "Perfect for businesses starting their digital journey.",
-    link: "/solutions/launchpad",
+    description: "Perfect for businesses beginning their digital journey. From setting up your brand identity to establishing a strong online presence, get every tool, strategy, and support you need to grow in the digital world",
+    link: "/solutions/b2b/launchpad",
   },
   {
     icon: TrendingUp,
     title: "GrowthEdge 🌟",
-    description: "Accelerate brand visibility and performance.",
-    link: "/solutions/growthedge",
+    description: "Accelerate brand visibility and overall performance with data-driven, advanced digital marketing strategies tailored to expand your reach, improve customer engagement, and maximize your return on investment.",
+    link: "/solutions/b2b/growthedge",
   },
   {
     icon: BarChart3,
     title: "ScaleX 📈",
-    description: "Achieve complete digital dominance and ROI.",
-    link: "/solutions/scalex",
+    description: "Achieve complete digital dominance and strong ROI through enterprise-grade solutions designed to scale your business, boost efficiency, and deliver measurable, long-term growth across all digital touchpoints.",
+    link: "/solutions/b2b/scalex",
   },
 ];
 
-export function B2CSolutions() {
+export function B2BSolutions() {
   return (
     <section id="solutions" className="py-24 bg-muted/30">
       <div className="container mx-auto px-4">
         <div className="text-center space-y-4 mb-16 animate-fade-in-up">
           <h2 className="text-4xl md:text-5xl font-bold">
-            B2C Solutions — Designed for Every Stage of Growth
+            Smart B2B Solutions for Every Phase of Your Business Journey
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Choose the right solution for your business journey
+            Empowering your growth with customized strategies, seamless execution, and measurable results.
           </p>
         </div>
 
@@ -47,10 +47,10 @@ export function B2CSolutions() {
                 >
                   <CardHeader>
                     <div className="flex items-center gap-2">
-                    <div className="w-12 h-12  rounded-lg bg-primary/10 flex items-center justify-center  group-hover:bg-primary/20 transition-colors">
-                      <Icon className="h-6 w-6 dark:text-white text-primary" />
-                    </div>
-                    <CardTitle className="text-2xl">{solution.title}</CardTitle>
+                      <div className="w-12 h-12  rounded-lg bg-primary/10 flex items-center justify-center  group-hover:bg-primary/20 transition-colors">
+                        <Icon className="h-6 w-6 dark:text-white text-primary" />
+                      </div>
+                      <CardTitle className="text-2xl">{solution.title}</CardTitle>
                     </div>
                   </CardHeader>
                   <CardContent>
